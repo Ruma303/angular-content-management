@@ -1,17 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ContentChild, ElementRef } from '@angular/core';
 
 @Component({
   selector: 'child',
   imports: [],
   template: `
-    <div>
-      <!-- Viene proiettato il contenuto con attributo [footer] -->
+    <div class="wrapper">
       <ng-content select="[footer]"></ng-content>
-
-      <!-- Viene proiettato il contenuto con attributo [header] -->
       <ng-content select="[header]"></ng-content>
-
-      <!-- Viene proiettato tutto il resto del contenuto -->
       <ng-content></ng-content>
     </div>
   `,
@@ -19,4 +14,11 @@ import { Component } from '@angular/core';
 })
 export class ChildComponent {
 
+  @ContentChild('footer', { read: ElementRef }) footer!: ElementRef;
+  @ContentChild('header', { read: ElementRef }) header!: ElementRef;
+
+  ngAfterContentInit() {
+    console.log('Footer:', this.footer?.nativeElement?.textContent);
+    console.log('Header:', this.header?.nativeElement?.textContent);
+  }
 }
