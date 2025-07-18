@@ -1,12 +1,24 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChildComponent } from './components/child-component/child-component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [ChildComponent],
+  standalone: true,
+  template: `
+    <child>
+      <div footer>
+        <p>Contenuto footer</p>
+      </div>
+
+      <div header>
+        <p>Contenuto header</p>
+      </div>
+
+      <div>
+        <p>Contenuto default</p>
+      </div>
+    </child>
+  `
 })
-export class App {
-  protected title = 'angular-content-projection';
-}
+export class App { }
