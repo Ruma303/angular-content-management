@@ -1,39 +1,69 @@
-import { Component } from '@angular/core';
-import { ChildComponent } from './components/child-component/child-component';
-import { ChildrenComponent } from './components/children-component/children-component';
+import { Component, Input, TemplateRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ProfiloComponent } from './components/profilo-component/profilo-component';
 
 @Component({
   selector: 'app-root',
-  imports: [ChildComponent, ChildrenComponent],
+  imports: [CommonModule, ProfiloComponent],
   standalone: true,
   template: `
-    <child>
-      <div #footer>
-        <p>Contenuto footer</p>
-      </div>
+  <ng-template #tpl>
+    <div>Questo blocco è nel template ma non visibile</div>
+  </ng-template>
 
-      <div #header>
-        <p>Contenuto header</p>
-      </div>
+  <ng-template #hello let-name="user">
+    <p>Ciao, {{ name }}</p>
+  </ng-template>
 
-      <div>
-        <p>Contenuto default</p>
-      </div>
-    </child>
+  <ng-container *ngTemplateOutlet="hello; context: { user: 'Andrea' }"></ng-container>
+  <ng-container *ngTemplateOutlet="hello; context: { user: 'Antonio' }"></ng-container>
 
-    <children>
-      <div #section>
-        <p>Sezione 1</p>
-      </div>
+  <ng-template #saluto let-lastName>
+    <p>Salve, {{ lastName }}</p>
+  </ng-template>
 
-      <div #section>
-        <p>Sezione 2</p>
-      </div>
+  <ng-container *ngTemplateOutlet="saluto; context: { $implicit: 'Bianchi' }"></ng-container>
 
-      <div #section>
-        <p>Sezione 3</p>
-      </div>
-    </children>
+
+  <ng-container *ngIf="user.loggedIn">
+    <button>Logout</button>
+  </ng-container>
+
+  <div *ngIf="flag">Visibile solo se true</div>
+
+  <ng-template ngFor let-item [ngForOf]="lista">
+    <div>{{ item }}</div>
+  </ng-template>
+
+
+  <ng-container *ngIf="dati.length; else fallback">
+    <ul>
+      <li *ngFor="let d of dati">{{ d }}</li>
+    </ul>
+  </ng-container>
+
+  <ng-template #fallback>
+    <p>Nessun dato disponibile</p>
+  </ng-template>
+
+  <ng-container *ngComponentOutlet="currentComponent"></ng-container>
+
+  <div ngNonBindable>
+    {{ questo }} è testo letterale
+  </div>
+
   `
 })
-export class App { }
+export class App {
+  user = {
+    loggedIn: true
+  }
+
+  flag = true
+
+  lista = [1, 2, 3]
+
+  dati = []
+
+  currentComponent = ProfiloComponent;
+}
